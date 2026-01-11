@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Nueva categoría</h3>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Año</label>
+      <input class="form-control" name="anio" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Nombre (opcional)</label>
+      <input class="form-control" name="nombre">
+    </div>
+    <button class="btn btn-primary">Crear</button>
+  </form>
+</div>
+{% endblock %}

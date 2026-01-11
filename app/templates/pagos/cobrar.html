@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Cobro - {{ alumno.nombre }}</h3>
+  <form method="post">
+    <input type="hidden" name="temporada_id" value="{{ temporada.id if temporada }}">
+    <div class="mb-3">
+      <label class="form-label">Método</label>
+      <select class="form-select" name="metodo">
+        <option>EFECTIVO</option>
+        <option>TRANSFERENCIA</option>
+        <option>CHEQUE</option>
+      </select>
+    </div>
+    <h5>Cuotas</h5>
+    {% for c in cuotas %}
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="mes" value="{{ c.mes }}" id="m{{ c.mes }}">
+        <label class="form-check-label" for="m{{ c.mes }}">Mes {{ c.mes }} - {{ c.monto }} - {{ c.estado }}</label>
+      </div>
+    {% endfor %}
+    <div class="form-check mt-2">
+      <input class="form-check-input" type="checkbox" name="inscripcion" value="1" id="insc">
+      <label class="form-check-label" for="insc">Incluir inscripción</label>
+    </div>
+    <div class="mb-3 mt-3">
+      <label class="form-label">Referencia</label>
+      <input class="form-control" name="referencia">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Observación</label>
+      <textarea class="form-control" name="observacion"></textarea>
+    </div>
+    <button class="btn btn-success">Confirmar pago</button>
+  </form>
+</div>
+{% endblock %}

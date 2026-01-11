@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Alumno: {{ alumno.nombre }}</h3>
+  <p><strong>CI:</strong> {{ alumno.ci }}</p>
+  <p><strong>Tutor:</strong> {{ alumno.tutor.nombre if alumno.tutor }}</p>
+
+  <h5>Documentos</h5>
+  <table class="table">
+    <thead><tr><th>Tipo</th><th>Estado</th><th>Archivo</th><th>Acciones</th></tr></thead>
+    <tbody>
+      {% for d in alumno.documentos %}
+      <tr>
+        <td>{{ d.tipo.nombre }}</td>
+        <td>{{ d.estado }}</td>
+        <td>{% if d.archivo %}<a href="/uploads/{{ d.archivo }}" target="_blank">Ver</a>{% endif %}</td>
+        <td>
+          <form action="{{ url_for('alumnos.upload_documento', id=alumno.id, doc_id=d.id) }}" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button class="btn btn-sm btn-primary">Subir</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h5>Cuotas</h5>
+  <table class="table">
+    <thead><tr><th>Mes</th><th>Monto</th><th>Estado</th></tr></thead>
+    <tbody>
+      {% for c in alumno.cuotas %}
+      <tr>
+        <td>{{ c.mes }}</td>
+        <td>{{ c.monto }}</td>
+        <td>
+          {% if c.estado == 'PENDIENTE' %}
+            <span class="badge bg-warning">Pendiente</span>
+          {% else %}
+            <span class="badge bg-success">Pagado</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Reportes</h3>
+  <h5>Deuda por alumno</h5>
+  <table class="table">
+    <thead><tr><th>Alumno</th><th>Total deuda</th></tr></thead>
+    <tbody>
+      {% for r in deuda %}
+      <tr><td>{{ r.alumno.nombre }}</td><td>{{ r.total }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

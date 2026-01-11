@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Caja</h3>
+  <h5>Alumnos</h5>
+  <table class="table">
+    <thead><tr><th>Nombre</th><th>CI</th><th></th></tr></thead>
+    <tbody>
+      {% for a in alumnos %}
+      <tr><td>{{ a.nombre }}</td><td>{{ a.ci }}</td><td><a class="btn btn-primary btn-sm" href="{{ url_for('pagos.cobrar', alumno_id=a.id) }}">Cobrar</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

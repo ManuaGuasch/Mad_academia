@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Nuevo alumno</h3>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input class="form-control" name="nombre" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">CI</label>
+      <input class="form-control" name="ci">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Fecha Nac</label>
+      <input type="date" class="form-control" name="fecha_nac">
+    </div>
+    <h5>Tutor</h5>
+    <div class="mb-3">
+      <label class="form-label">Nombre tutor</label>
+      <input class="form-control" name="tutor_nombre">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">CI tutor</label>
+      <input class="form-control" name="tutor_ci">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Categoría</label>
+      <select class="form-select" name="categoria_id">
+        {% for c in categorias %}
+          <option value="{{ c.id }}">{{ c.nombre or c.anio }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-primary">Crear</button>
+  </form>
+</div>
+{% endblock %}

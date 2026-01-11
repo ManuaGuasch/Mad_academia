@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h4>Recibo {{ recibo.numero }}</h4>
+      <p>Fecha: {{ recibo.fecha_emision.strftime('%Y-%m-%d') }}</p>
+      <p>Recibido de: {{ recibo.recibido_de }} - {{ recibo.ci_ruc }}</p>
+    </div>
+    <div>
+      <a class="btn btn-primary" onclick="window.print()">Imprimir</a>
+    </div>
+  </div>
+  <hr>
+  <h5>Detalles</h5>
+  <table class="table">
+    <thead><tr><th>Concepto</th><th>Mes</th><th>Monto</th></tr></thead>
+    <tbody>
+      {% for d in recibo.pago.detalles %}
+      <tr><td>{{ d.concepto }}</td><td>{{ d.mes or '-' }}</td><td>{{ d.monto }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h5>Total: {{ recibo.pago.total }}</h5>
+</div>
+{% endblock %}

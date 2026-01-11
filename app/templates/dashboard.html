@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Dashboard</h3>
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Alumnos</h5>
+        <p>{{ alumnos }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Pagos</h5>
+        <p>{{ pagos }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
